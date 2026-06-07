@@ -1,0 +1,494 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vật tư Thế Thụ – Thiết bị Y tế</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal: #0F6E56; --teal-light: #E1F5EE; --teal-mid: #1D9E75; --teal-dark: #085041;
+    --accent: #D85A30; --text: #1a1a1a; --text-muted: #666;
+    --bg: #fafaf8; --white: #fff; --border: #e8e8e4; --radius: 12px;
+  }
+  body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; }
+
+  /* HEADER */
+  header { background: var(--white); border-bottom: 1.5px solid var(--border); position: sticky; top: 0; z-index: 100; }
+  .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; align-items: center; gap: 24px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+  .logo-icon { width: 44px; height: 44px; background: var(--teal); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .logo-name { font-size: 17px; font-weight: 700; color: var(--teal-dark); display: block; line-height: 1.2; }
+  .logo-sub { font-size: 11px; color: var(--text-muted); letter-spacing: 0.04em; }
+  .search-bar { flex: 1; max-width: 440px; position: relative; }
+  .search-bar input { width: 100%; height: 40px; border: 1.5px solid var(--border); border-radius: 20px; padding: 0 16px 0 40px; font-family: inherit; font-size: 14px; background: var(--bg); outline: none; transition: border-color 0.2s; }
+  .search-bar input:focus { border-color: var(--teal-mid); }
+  .search-bar svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+  .header-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .cart-btn { display: flex; align-items: center; gap: 8px; background: var(--teal); color: white; border: none; border-radius: 20px; padding: 0 18px; height: 40px; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+  .cart-btn:hover { background: var(--teal-dark); }
+  .cart-count { background: var(--accent); color: white; font-size: 11px; font-weight: 700; min-width: 18px; height: 18px; border-radius: 9px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+
+  /* NAV */
+  nav { background: var(--teal-dark); }
+  .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 4px; height: 44px; }
+  nav a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 6px 14px; border-radius: 6px; transition: all 0.18s; }
+  nav a:hover, nav a.active { background: rgba(255,255,255,0.15); color: white; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 60%, var(--teal-mid) 100%); padding: 56px 24px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(255,255,255,0.08)'/%3E%3C/svg%3E"); }
+  .hero-content { position: relative; max-width: 600px; margin: 0 auto; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 38px; color: white; margin-bottom: 12px; line-height: 1.25; }
+  .hero p { color: rgba(255,255,255,0.78); font-size: 16px; margin-bottom: 28px; }
+  .hero-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: white; font-size: 13px; padding: 6px 14px; border-radius: 20px; font-weight: 500; }
+
+  /* PRODUCTS */
+  .section { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+  .section-title { font-size: 22px; font-weight: 700; color: var(--teal-dark); margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid var(--teal-light); display: flex; align-items: center; gap: 10px; }
+  .section-title::before { content: ''; display: block; width: 4px; height: 22px; background: var(--teal); border-radius: 2px; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
+
+  .product-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
+  .product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); border-color: var(--teal-mid); }
+
+  .product-img { background: var(--teal-light); height: 175px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .product-img svg { width: 100%; height: 100%; }
+
+  .product-badge { position: absolute; top: 10px; left: 10px; background: var(--accent); color: white; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px; z-index: 2; }
+  .product-info { padding: 14px 14px 16px; }
+  .product-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; line-height: 1.35; }
+  .product-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.45; }
+  .product-price { font-size: 17px; font-weight: 700; color: var(--teal); margin-bottom: 10px; }
+  .product-price small { font-size: 12px; font-weight: 400; color: var(--text-muted); text-decoration: line-through; margin-left: 6px; }
+
+  .add-btn { width: 100%; height: 36px; background: var(--teal); color: white; border: none; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .add-btn:hover { background: var(--teal-dark); }
+  .add-btn.added { background: var(--accent); animation: pulse 0.3s ease; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+  /* CART */
+  .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-sidebar { position: fixed; top: 0; right: -420px; width: 400px; height: 100%; background: var(--white); z-index: 201; display: flex; flex-direction: column; transition: right 0.3s cubic-bezier(0.4,0,0.2,1); box-shadow: -4px 0 24px rgba(0,0,0,0.12); }
+  .cart-sidebar.open { right: 0; }
+  .cart-header { padding: 20px 20px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .cart-header h3 { font-size: 18px; font-weight: 700; color: var(--teal-dark); }
+  .close-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text-muted); transition: background 0.2s; }
+  .close-btn:hover { background: var(--bg); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 16px 20px; }
+  .cart-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+  .cart-item-icon { width: 52px; height: 52px; background: var(--teal-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+  .cart-item-icon svg { width: 52px; height: 52px; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: 13.5px; font-weight: 600; margin-bottom: 2px; }
+  .cart-item-price { font-size: 13px; color: var(--teal); font-weight: 600; }
+  .qty-ctrl { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: var(--teal-dark); transition: background 0.15s; }
+  .qty-btn:hover { background: var(--teal-light); }
+  .qty-num { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; }
+  .remove-item { background: none; border: none; cursor: pointer; color: #bbb; font-size: 18px; padding: 4px; transition: color 0.15s; }
+  .remove-item:hover { color: var(--accent); }
+  .cart-empty { text-align: center; padding: 48px 20px; color: var(--text-muted); }
+  .cart-empty p { font-size: 14px; margin-top: 12px; }
+  .cart-footer { padding: 16px 20px 20px; border-top: 1.5px solid var(--border); }
+  .cart-total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .cart-total-label { font-size: 14px; color: var(--text-muted); }
+  .cart-total-value { font-size: 22px; font-weight: 700; color: var(--teal-dark); }
+  
+  /* Cải tiến form điền thông tin đặt hàng */
+  .checkout-form { margin-top: 15px; border-top: 1px dashed var(--border); padding-top: 15px; }
+  .checkout-form h4 { font-size: 14px; margin-bottom: 10px; color: var(--teal-dark); }
+  .form-group { margin-bottom: 10px; }
+  .form-group input { width: 100%; height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 13px; outline: none; }
+  .form-group input:focus { border-color: var(--teal-mid); }
+  
+  .checkout-btn { width: 100%; height: 46px; background: var(--teal); color: white; border: none; border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+  .checkout-btn:hover { background: var(--teal-dark); }
+  .checkout-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--teal-dark); color: white; padding: 12px 22px; border-radius: 24px; font-size: 14px; font-weight: 500; z-index: 300; transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); white-space: nowrap; box-shadow: 0 4px 20px rgba(0,0,0,0.18); }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 300; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.2s; padding: 24px; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--white); border-radius: 16px; max-width: 480px; width: 100%; padding: 32px; text-align: center; }
+  .modal h2 { font-size: 22px; font-weight: 700; color: var(--teal-dark); margin-bottom: 10px; }
+  .modal p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
+  .modal-btn { padding: 10px 28px; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; border: none; background: var(--teal); color: white; transition: background 0.2s; }
+  .modal-btn:hover { background: var(--teal-dark); }
+
+  footer { background: var(--teal-dark); color: rgba(255,255,255,0.7); padding: 36px 24px 24px; margin-top: 40px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .footer-logo { font-size: 18px; font-weight: 700; color: white; margin-bottom: 8px; }
+  .footer-brand p { font-size: 13px; line-height: 1.6; }
+  .footer-col h4 { color: white; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { font-size: 13px; margin-bottom: 8px; }
+  .footer-col a { color: rgba(255,255,255,0.65); text-decoration: none; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { max-width: 1200px; margin: 16px auto 0; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; }
+  .info-bar { background: var(--teal-light); border-bottom: 1px solid #9FE1CB; padding: 8px 24px; text-align: center; font-size: 13px; color: var(--teal-dark); font-weight: 500; }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 26px; }
+    .cart-sidebar { width: 100%; right: -100%; }
+    .footer-inner { grid-template-columns: 1fr; gap: 20px; }
+    .footer-bottom { flex-direction: column; gap: 6px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="info-bar">🚚 Miễn phí vận chuyển cho đơn hàng trên 2.000.000đ &nbsp;|&nbsp; 📞 Hotline: 1800 1234 (miễn phí)</div>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+      </div>
+      <div>
+        <span class="logo-name">Vật tư Thế Thụ</span>
+        <span class="logo-sub">Thiết bị & Vật tư Y tế</span>
+      </div>
+    </a>
+    <div class="search-bar">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Tìm kiếm thiết bị y tế..." id="searchInput">
+    </div>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="openCart()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg>
+        Giỏ hàng
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="active">Tất cả sản phẩm</a>
+    <a href="#">Thiết bị vật lý trị liệu</a>
+    <a href="#">Dụng cụ hỗ trợ</a>
+    <a href="#">Thiết bị chẩn đoán</a>
+    <a href="#">Liên hệ</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1>Vật tư Y tế<br>Chất lượng Cao</h1>
+    <p>Cung cấp thiết bị y tế chính hãng, đảm bảo chất lượng — phục vụ các phòng khám, bệnh viện và gia đình.</p>
+    <div class="hero-badges">
+      <span class="badge">✓ Hàng chính hãng</span>
+      <span class="badge">✓ Bảo hành 12–36 tháng</span>
+      <span class="badge">✓ Tư vấn miễn phí</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2 class="section-title">Sản phẩm nổi bật</h2>
+  <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">🏥 Vật tư Thế Thụ</div>
+      <p>Chuyên cung cấp thiết bị y tế và vật lý trị liệu chất lượng cao cho các cơ sở y tế và gia đình trên toàn quốc.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Hỗ trợ</h4>
+      <ul>
+        <li><a href="#">Hướng dẫn mua hàng</a></li>
+        <li><a href="#">Chính sách đổi trả</a></li>
+        <li><a href="#">Bảo hành sản phẩm</a></li>
+        <li><a href="#">Câu hỏi thường gặp</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Liên hệ</h4>
+      <ul>
+        <li>📞 Hotline: 1800 1234</li>
+        <li>📧 info@thethu.vn</li>
+        <li>📍 Hà Nội, Việt Nam</li>
+        <li>⏰ 8:00 – 18:00 (T2–T7)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Vật tư Thế Thụ. Bảo lưu mọi quyền.</span>
+    <span>Mã số kinh doanh: 0123456789</span>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Giỏ hàng của bạn</h3>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Tổng cộng:</span>
+      <span class="cart-total-value" id="cartTotal">0đ</span>
+    </div>
+    
+    <div class="checkout-form">
+      <h4>Thông tin giao hàng</h4>
+      <div class="form-group">
+        <input type="text" id="custName" placeholder="Họ và tên của bạn" required>
+      </div>
+      <div class="form-group">
+        <input type="tel" id="custPhone" placeholder="Số điện thoại" required>
+      </div>
+      <div class="form-group">
+        <input type="text" id="custAddress" placeholder="Địa chỉ giao hàng chi tiết" required>
+      </div>
+    </div>
+    
+    <button class="checkout-btn" id="submitOrderBtn" onclick="checkout()">Đặt hàng ngay</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <div style="font-size:48px;margin-bottom:12px">✅</div>
+    <h2>Đặt hàng thành công!</h2>
+    <p>Cảm ơn bạn đã tin tưởng <strong>Vật tư Thế Thụ</strong>.<br>Thông tin đơn hàng đã được đồng bộ lên hệ thống xử lý.</p>
+    <button class="modal-btn" onclick="closeModal()">Tiếp tục mua sắm</button>
+  </div>
+</div>
+
+<script>
+const svgImg = {
+  xungkich: `<svg viewBox="0 0 200 175" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="30" width="90" height="115" rx="10" fill="#b2dfd0" stroke="#0F6E56" stroke-width="2"/><rect x="40" y="42" width="70" height="45" rx="5" fill="#fff" stroke="#0F6E56" stroke-width="1.5"/><circle cx="75" cy="64" r="14" fill="#e1f5ee" stroke="#0F6E56" stroke-width="1.5"/><text x="75" y="69" text-anchor="middle" font-size="12" fill="#0F6E56" font-weight="700">Hz</text><rect x="44" y="96" width="12" height="6" rx="2" fill="#0F6E56"/><rect x="60" y="96" width="12" height="6" rx="2" fill="#1D9E75"/><rect x="76" y="96" width="12" height="6" rx="2" fill="#0F6E56"/><rect x="92" y="96" width="12" height="6" rx="2" fill="#1D9E75"/><rect x="44" y="108" width="60" height="4" rx="2" fill="#e1f5ee" stroke="#0F6E56" stroke-width="1"/><rect x="44" y="108" width="35" height="4" rx="2" fill="#0F6E56"/><rect x="55" y="118" width="40" height="16" rx="4" fill="#0F6E56"/><text x="75" y="130" text-anchor="middle" font-size="9" fill="white" font-weight="600">BẮT ĐẦU</text><line x1="120" y1="87" x2="155" y2="87" stroke="#0F6E56" stroke-width="2"/><rect x="155" y="72" width="18" height="30" rx="5" fill="#b2dfd0" stroke="#0F6E56" stroke-width="1.5"/><circle cx="164" cy="145" r="16" fill="#e1f5ee" stroke="#0F6E56" stroke-width="2"/><circle cx="164" cy="145" r="9" fill="#0F6E56"/><line x1="164" y1="136" x2="164" y2="154" stroke="white" stroke-width="2"/><line x1="155" y1="145" x2="173" y2="145" stroke="white" stroke-width="2"/></svg>`,
+  hongNgoai: `<svg viewBox="0 0 200 175" xmlns="http://www.w3.org/2000/svg"><rect x="70" y="100" width="60" height="50" rx="6" fill="#b2dfd0" stroke="#0F6E56" stroke-width="2"/><rect x="85" y="108" width="30" height="5" rx="2" fill="#0F6E56"/><rect x="85" y="118" width="30" height="5" rx="2" fill="#1D9E75"/><rect x="85" y="128" width="20" height="5" rx="2" fill="#0F6E56"/><line x1="100" y1="100" x2="100" y2="70" stroke="#0F6E56" stroke-width="3"/><ellipse cx="100" cy="60" rx="25" ry="18" fill="#D85A30" opacity="0.85" stroke="#a83800" stroke-width="1.5"/><ellipse cx="100" cy="60" rx="15" ry="10" fill="#ff8c42" opacity="0.9"/><ellipse cx="100" cy="60" rx="7" ry="5" fill="#ffca80"/><path d="M60 45 Q45 35 50 20" stroke="#D85A30" stroke-width="2" fill="none" opacity="0.6" stroke-dasharray="3,2"/><path d="M140 45 Q155 35 150 20" stroke="#D85A30" stroke-width="2" fill="none" opacity="0.6" stroke-dasharray="3,2"/><path d="M70 38 Q58 25 65 12" stroke="#D85A30" stroke-width="1.5" fill="none" opacity="0.4" stroke-dasharray="3,2"/><path d="M130 38 Q142 25 135 12" stroke="#D85A30" stroke-width="1.5" fill="none" opacity="0.4" stroke-dasharray="3,2"/><path d="M50 80 Q30 90 35 110" stroke="#0F6E56" stroke-width="2" fill="none"/><rect x="25" y="110" width="25" height="40" rx="5" fill="#b2dfd0" stroke="#0F6E56" stroke-width="1.5"/><rect x="30" y="118" width="15" height="4" rx="1" fill="#0F6E56"/><rect x="30" y="126" width="15" height="4" rx="1" fill="#0F6E56"/><circle cx="37" cy="138" r="5" fill="#0F6E56"/></svg>`,
+  sieuAm: `<svg viewBox="0 0 200 175" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="25" width="90" height="120" rx="8" fill="#b2dfd0" stroke="#0F6E56" stroke-width="2"/><rect x="33" y="33" width="74" height="50" rx="4" fill="#0a2e24"/><rect x="36" y="36" width="68" height="44" rx="3" fill="#0d3d2c"/><path d="M40 58 L50 42 L60 55 L70 38 L80 52 L90 44 L100 56" stroke="#00e676" stroke-width="1.5" fill="none"/><text x="37" y="89" font-size="7" fill="#1D9E75">1MHz</text><text x="60" y="89" font-size="7" fill="#fff" opacity="0.5">3MHz</text><rect x="33" y="93" width="20" height="8" rx="3" fill="#0F6E56"/><text x="43" y="100" text-anchor="middle" font-size="6" fill="white">ON</text><rect x="57" y="93" width="36" height="8" rx="3" fill="#e1f5ee" stroke="#0F6E56" stroke-width="1"/><rect x="57" y="93" width="20" height="8" rx="3" fill="#0F6E56"/><rect x="33" y="106" width="74" height="6" rx="3" fill="#e1f5ee" stroke="#0F6E56" stroke-width="1"/><rect x="33" y="106" width="45" height="6" rx="3" fill="#1D9E75"/><text x="70" y="127" text-anchor="middle" font-size="8" fill="#085041" font-weight="600">CƯỜNG ĐỘ</text><rect x="40" y="130" width="60" height="10" rx="4" fill="#0F6E56"/><text x="70" y="138" text-anchor="middle" font-size="7" fill="white">SIÊU ÂM TRỊ LIỆU</text><line x1="115" y1="85" x2="145" y2="85" stroke="#0F6E56" stroke-width="2"/><ellipse cx="155" cy="85" rx="12" ry="22" fill="#b2dfd0" stroke="#0F6E56" stroke-width="2"/><ellipse cx="155" cy="85" rx="8" ry="16" fill="#e1f5ee"/><ellipse cx="155" cy="85" rx="4" ry="9" fill="#0F6E56" opacity="0.4"/><path d="M168 75 Q175 65 172 55" stroke="#1D9E75" stroke-width="1.5" fill="none" stroke-dasharray="2,2"/><path d="M168 85 Q178 85 176 75" stroke="#1D9E75" stroke-width="1.5" fill="none" stroke-dasharray="2,2"/><path d="M168 95 Q175 105 172 115" stroke="#1D9E75" stroke-width="1.5" fill="none" stroke-dasharray="2,2"/></svg>`,
+  songNgan: `<svg viewBox="0 0 200 175" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="30" width="85" height="110" rx="8" fill="#b2dfd0" stroke="#0F6E56" stroke-width="2"/><rect x="28" y="38" width="69" height="48" rx="4" fill="#0a2e24"/><text x="62" y="56" text-anchor="middle" font-size="11" fill="#00e676" font-weight="700">27.12</text><text x="62" y="68" text-anchor="middle" font-size="7" fill="#4fc3a1">MHz</text><text x="62" y="80" text-anchor="middle" font-size="7" fill="#4fc3a1">ĐANG CHẠY</text><rect x="28" y="92" width="28" height="12" rx="4" fill="#0F6E56"/><text x="42" y="101" text-anchor="middle" font-size="7" fill="white">BẮT ĐẦU</text><rect x="60" y="92" width="22" height="12" rx="4" fill="#e1f5ee" stroke="#0F6E56" stroke-width="1"/><text x="71" y="101" text-anchor="middle" font-size="7" fill="#0F6E56">DỪNG</text><rect x="28" y="110" width="69" height="6" rx="3" fill="#e1f5ee" stroke="#0F6E56" stroke-width="1"/><rect x="28" y="110" width="50" height="6" rx="3" fill="#D85A30"/><text x="62" y="130" text-anchor="middle" font-size="8" fill="#085041" font-weight="600">THỜI GIAN: 15 phút</text><line x1="105" y1="70" x2="130" y2="70" stroke="#0F6E56" stroke-width="2"/><rect x="130" y="50" width="15" height="40" rx="5" fill="#1D9E75" stroke="#0F6E56" stroke-width="1.5"/><rect x="133" y="55" width="9" height="30" rx="2" fill="#e1f5ee"/><circle cx="137.5" cy="70" r="3" fill="#0F6E56"/><line x1="145" y1="70" x2="170" y2="70" stroke="#0F6E56" stroke-width="2"/><rect x="170" y="50" width="15" height="40" rx="5" fill="#1D9E75" stroke="#0F6E56" stroke-width="1.5"/><rect x="173" y="55" width="9" height="30" rx="2" fill="#e1f5ee"/><circle cx="177.5" cy="70" r="3" fill="#0F6E56"/><path d="M148 60 Q157 52 167 60" stroke="#D85A30" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/><path d="M148 70 Q157 62 167 70" stroke="#D85A30" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/><path d="M148 80 Q157 72 167 80" stroke="#D85A30" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/></svg>`,
+  bunDau: `<svg viewBox="0 0 200 175" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="140" rx="70" ry="12" fill="#c8a86b" opacity="0.3"/><rect x="50" y="110" width="100" height="32" rx="6" fill="#c8a86b" stroke="#a07840" stroke-width="1.5"/><ellipse cx="100" cy="110" rx="50" ry="10" fill="#d4b87a" stroke="#a07840" stroke-width="1.5"/><ellipse cx="78" cy="108" rx="12" ry="10" fill="#f5e6c0" stroke="#c8a86b" stroke-width="1"/><ellipse cx="104" cy="107" rx="14" ry="11" fill="#f5e6c0" stroke="#c8a86b" stroke-width="1"/><ellipse cx="130" cy="108" rx="11" ry="9" fill="#f5e6c0" stroke="#c8a86b" stroke-width="1"/><path d="M60 108 Q65 90 68 70 Q70 55 75 50" stroke="#e8c87a" stroke-width="2" fill="none"/><path d="M90 107 Q92 88 94 68 Q96 52 100 48" stroke="#e8c87a" stroke-width="2" fill="none"/><path d="M120 108 Q118 90 116 70 Q114 55 110 50" stroke="#e8c87a" stroke-width="2" fill="none"/><circle cx="75" cy="46" r="6" fill="#f8d88a"/><circle cx="100" cy="44" r="7" fill="#f8d88a"/><circle cx="110" cy="47" r="5" fill="#f8d88a"/><rect x="65" y="115" width="22" height="14" rx="2" fill="#f0a85d" stroke="#c87830" stroke-width="1" transform="rotate(-10 76 122)"/><rect x="110" y="114" width="24" height="15" rx="2" fill="#e89848" stroke="#c87830" stroke-width="1" transform="rotate(15 122 121)"/><circle cx="100" cy="124" r="14" fill="#a04068" stroke="#782848" stroke-width="1.5"/><circle cx="96" cy="121" r="10" fill="#b05078"/><circle cx="94" cy="119" r="3" fill="#fff" opacity="0.4"/><circle cx="120" cy="126" r="5" fill="#589040" stroke="#386828" stroke-width="1"/><circle cx="128" cy="121" r="4" fill="#589040" stroke="#386828" stroke-width="1"/></svg>`,
+  mayTinh: `<svg viewBox="0 0 200 175" xmlns="http://www.w3.org/2000/svg"><rect x="35" y="30" width="130" height="85" rx="6" fill="#4a5568" stroke="#2d3748" stroke-width="3"/><rect x="42" y="37" width="116" height="71" rx="2" fill="#edf2f7"/><rect x="50" y="45" width="100" height="40" rx="4" fill="#cbd5e0"/><path d="M55 70 L75 55 L95 65 L115 50 L135 72 L145 60" stroke="#4a5568" stroke-width="2" fill="none"/><circle cx="75" cy="55" r="3" fill="#4299e1"/><circle cx="115" cy="50" r="3" fill="#4299e1"/><circle cx="135" cy="72" r="3" fill="#4299e1"/><rect x="50" y="92" width="25" height="10" rx="2" fill="#4299e1"/><rect x="80" y="92" width="45" height="4" rx="2" fill="#a0aec0"/><rect x="80" y="99" width="30" height="4" rx="2" fill="#a0aec0"/><path d="M20 120 L180 120 L190 132 L10 132 Z" fill="#cbd5e0" stroke="#a0aec0" stroke-width="1.5"/><rect x="85" y="123" width="30" height="5" rx="2" fill="#718096"/></svg>`,
+  xeLan: `<svg viewBox="0 0 200 175" xmlns="http://www.w3.org/2000/svg"><rect x="80" y="45" width="56" height="31" rx="5" fill="#e8f8f2"/><line x1="90" y1="75" x2="90" y2="110" stroke="#0F6E56" stroke-width="3"/><line x1="90" y1="85" x2="55" y2="100" stroke="#0F6E56" stroke-width="2.5"/><line x1="90" y1="90" x2="145" y2="90" stroke="#0F6E56" stroke-width="2.5"/><line x1="55" y1="100" x2="55" y2="115" stroke="#0F6E56" stroke-width="2.5"/><line x1="145" y1="90" x2="145" y2="115" stroke="#0F6E56" stroke-width="2.5"/><line x1="45" y1="115" x2="70" y2="115" stroke="#0F6E56" stroke-width="3" stroke-linecap="round"/><line x1="135" y1="115" x2="160" y2="115" stroke="#0F6E56" stroke-width="3" stroke-linecap="round"/><line x1="90" y1="110" x2="55" y2="115" stroke="#0F6E56" stroke-width="2"/><line x1="90" y1="110" x2="145" y2="115" stroke="#0F6E56" stroke-width="2"/><circle cx="57" cy="140" r="22" fill="#e1f5ee" stroke="#0F6E56" stroke-width="2.5"/><circle cx="57" cy="140" r="14" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-dasharray="4,4"/><circle cx="57" cy="140" r="5" fill="#0F6E56"/><circle cx="145" cy="140" r="22" fill="#e1f5ee" stroke="#0F6E56" stroke-width="2.5"/><circle cx="145" cy="140" r="14" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-dasharray="4,4"/><circle cx="145" cy="140" r="5" fill="#0F6E56"/><circle cx="57" cy="140" r="1" fill="white"/><circle cx="145" cy="140" r="1" fill="white"/><circle cx="90" cy="24" r="12" fill="#b2dfd0" stroke="#0F6E56" stroke-width="2"/><ellipse cx="90" cy="20" rx="6" ry="5" fill="#e1f5ee"/></svg>`,
+  gayCong: `<svg viewBox="0 0 200 175" xmlns="http://www.w3.org/2000/svg"><path d="M125 35 Q125 15 105 15 Q85 15 85 32 L85 145" stroke="#0F6E56" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M125 35 Q125 15 105 15 Q85 15 85 32 L85 145" stroke="#cbd5e0" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="78" y="55" width="14" height="25" rx="3" fill="#D85A30"/><circle cx="85" cy="62" r="2" fill="white"/><circle cx="85" cy="72" r="2" fill="white"/><rect x="75" y="88" width="20" height="42" rx="4" fill="#085041"/><line x1="75" y1="96" x2="95" y2="96" stroke="#1D9E75" stroke-width="1.5"/><line x1="75" y1="104" x2="95" y2="104" stroke="#1D9E75" stroke-width="1.5"/><line x1="75" y1="112" x2="95" y2="112" stroke="#1D9E75" stroke-width="1.5"/><line x1="75" y1="120" x2="95" y2="120" stroke="#1D9E75" stroke-width="1.5"/><rect x="110" y="30" width="22" height="8" rx="3" fill="#085041" transform="rotate(15 115 34)"/><rect x="77" y="145" width="16" height="12" rx="3" fill="#085041"/></svg>`,
+  cotSong: `<svg viewBox="0 0 200 175" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="15" width="170" height="145" rx="12" fill="#e1f5ee" stroke="#0F6E56" stroke-width="2"/><rect x="20" y="70" width="160" height="8" rx="4" fill="#0F6E56" opacity="0.2"/><rect x="20" y="97" width="160" height="8" rx="4" fill="#0F6E56" opacity="0.2"/><rect x="55" y="68" width="20" height="39" rx="3" fill="#b2dfd0" stroke="#0F6E56" stroke-width="1.5"/><rect x="85" y="68" width="20" height="39" rx="3" fill="#b2dfd0" stroke="#0F6E56" stroke-width="1.5"/><rect x="115" y="68" width="20" height="39" rx="3" fill="#b2dfd0" stroke="#0F6E56" stroke-width="1.5"/><rect x="60" y="72" width="10" height="31" rx="2" fill="#1D9E75" opacity="0.5"/><rect x="90" y="72" width="10" height="31" rx="2" fill="#1D9E75" opacity="0.5"/><rect x="120" y="72" width="10" height="31" rx="2" fill="#1D9E75" opacity="0.5"/><rect x="30" y="30" width="55" height="28" rx="6" fill="#085041" stroke="#0F6E56" stroke-width="1.5"/><text x="57" y="42" text-anchor="middle" font-size="7" fill="#4fc3a1">LỰC KÉO</text><text x="57" y="53" text-anchor="middle" font-size="11" fill="#00e676" font-weight="700" font-family="monospace">35 kg</text><rect x="115" y="30" width="55" height="28" rx="6" fill="#085041" stroke="#0F6E56" stroke-width="1.5"/><text x="142" y="42" text-anchor="middle" font-size="7" fill="#4fc3a1">THỜI GIAN</text><text x="142" y="53" text-anchor="middle" font-size="11" fill="#00e676" font-weight="700" font-family="monospace">20 ph</text><line x1="57" y1="58" x2="57" y2="68" stroke="#0F6E56" stroke-width="2"/><line x1="142" y1="58" x2="142" y2="68" stroke="#0F6E56" stroke-width="2"/><rect x="40" y="122" width="120" height="26" rx="6" fill="#0F6E56"/><text x="100" y="138" text-anchor="middle" font-size="10" fill="white" font-weight="700" letter-spacing="1">ĐANG KÉO GIÃN</text></svg>`,
+  tens: `<svg viewBox="0 0 200 175" xmlns="http://www.w3.org/2000/svg"><rect x="45" y="25" width="110" height="125" rx="14" fill="#b2dfd0" stroke="#0F6E56" stroke-width="2.5"/><rect x="55" y="37" width="90" height="52" rx="6" fill="#0a2e24"/><text x="100" y="58" text-anchor="middle" font-size="15" fill="#00e676" font-weight="700" font-family="monospace">CH 01</text><text x="100" y="76" text-anchor="middle" font-size="8" fill="#4fc3a1">MỐT TRỊ LIỆU: 04</text><circle cx="70" cy="108" r="12" fill="#0F6E56"/><circle cx="130" cy="108" r="12" fill="#0F6E56"/><path d="M66 108 L74 108 M70 104 L70 112" stroke="white" stroke-width="1.5"/><path d="M126 108 L134 108" stroke="white" stroke-width="1.5"/><rect x="88" y="128" width="24" height="12" rx="4" fill="#D85A30"/><circle cx="100" cy="134" r="2" fill="white"/><path d="M25 65 Q45 65 45 40" stroke="#0F6E56" stroke-width="1.5" fill="none"/><path d="M175 65 Q155 65 155 40" stroke="#0F6E56" stroke-width="1.5" fill="none"/><rect x="10" y="65" width="24" height="36" rx="4" fill="#e1f5ee" stroke="#0F6E56" stroke-width="1.5"/><rect x="166" y="65" width="24" height="36" rx="4" fill="#e1f5ee" stroke="#0F6E56" stroke-width="1.5"/><line x1="14" y1="73" x2="30" y2="73" stroke="#1D9E75" stroke-width="1"/><line x1="14" y1="81" x2="30" y2="81" stroke="#1D9E75" stroke-width="1"/><line x1="14" y1="89" x2="30" y2="89" stroke="#1D9E75" stroke-width="1"/><line x1="170" y1="73" x2="186" y2="73" stroke="#1D9E75" stroke-width="1"/><line x1="170" y1="81" x2="186" y2="81" stroke="#1D9E75" stroke-width="1"/><line x1="170" y1="89" x2="186" y2="89" stroke="#1D9E75" stroke-width="1"/></svg>`,
+  huyetAp: `<svg viewBox="0 0 200 175" xmlns="http://www.w3.org/2000/svg"><rect x="35" y="65" width="105" height="90" rx="10" fill="#b2dfd0" stroke="#0F6E56" stroke-width="2"/><rect x="45" y="75" width="85" height="52" rx="4" fill="#fff" stroke="#0F6E56" stroke-width="1.2"/><text x="52" y="94" font-size="14" fill="#0F6E56" font-weight="700" font-family="monospace">120</text><text x="52" y="114" font-size="14" fill="#0F6E56" font-weight="700" font-family="monospace">80</text><text x="104" y="104" font-size="11" fill="#D85A30" font-weight="700" font-family="monospace">72</text><text x="82" y="92" font-size="6" fill="#666">SYS</text><text x="82" y="112" font-size="6" fill="#666">DIA</text><text x="120" y="114" font-size="5" fill="#666">PUL</text><rect x="45" y="134" width="40" height="14" rx="4" fill="#0F6E56"/><text x="65" y="143" text-anchor="middle" font-size="7" fill="white" font-weight="600">START</text><rect x="92" y="134" width="38" height="14" rx="4" fill="#e1f5ee" stroke="#0F6E56" stroke-width="1"/><text x="111" y="143" text-anchor="middle" font-size="7" fill="#0F6E56">MEM</text><path d="M100 65 Q100 55 100 40" stroke="#0F6E56" stroke-width="2.5"/><path d="M100 40 Q80 40 70 50 Q55 60 55 75" stroke="#0F6E56" stroke-width="2.5" fill="none"/><rect x="55" y="25" width="90" height="38" rx="20" fill="#e1f5ee" stroke="#0F6E56" stroke-width="2"/><path d="M68 44 Q72 35 80 33 Q90 30 100 44 Q108 30 118 33 Q128 35 132 44" stroke="#0F6E56" stroke-width="1.5" fill="none"/><text x="100" y="22" text-anchor="middle" font-size="7" fill="#0F6E56">VÒNG BÍT</text></svg>`
+};
+
+const products = [
+  { id:1, name:"Máy xung kích trị liệu", desc:"Điều trị đau cơ, gân, xương khớp. Công suất 1–4 bar.", price:45000000, oldPrice:52000000, badge:"Bán chạy", imgKey:"xungkich" },
+  { id:2, name:"Đèn hồng ngoại y tế", desc:"Chiếu nhiệt trị liệu, giảm đau, cải thiện tuần hoàn máu.", price:1800000, oldPrice:2200000, badge:"", imgKey:"hongNgoai" },
+  { id:3, name:"Máy siêu âm trị liệu", desc:"Tần số 1MHz & 3MHz, điều trị mô sâu và bề mặt da.", price:22000000, oldPrice:0, badge:"Mới", imgKey:"sieuAm" },
+  { id:4, name:"Máy sóng ngắn trị liệu", desc:"Điều trị bằng sóng ngắn tần số 27.12 MHz, giảm viêm hiệu quả.", price:38000000, oldPrice:44000000, badge:"", imgKey:"songNgan" },
+  { id:5, name:"Bún đậu mắm tôm", desc:"Bún tươi sợi mịn, đậu phụ chiên vàng, mắm tôm đặc biệt thơm ngon.", price:55000, oldPrice:0, badge:"Đặc sản", imgKey:"bunDau" },
+  { id:6, name:"Máy tính xách tay", desc:"Laptop văn phòng hiệu năng cao, dùng cho quản lý phòng khám.", price:18500000, oldPrice:22000000, badge:"", imgKey:"mayTinh" },
+  { id:7, name:"Xe lăn tiêu chuẩn", desc:"Khung thép chắc chắn, tay vịn và gác chân có thể tháo rời.", price:2500000, oldPrice:3000000, badge:"Bán chạy", imgKey:"xeLan" },
+  { id:8, name:"Gậy chống y tế", desc:"Nhôm hàng không siêu nhẹ, điều chỉnh chiều cao, đầu chống trượt.", price:320000, oldPrice:0, badge:"", imgKey:"gayCong" },
+  { id:9, name:"Máy kéo giãn cột sống", desc:"Giảm áp lực đĩa đệm, điều trị thoái vị và thoát vị hiệu quả.", price:65000000, oldPrice:72000000, badge:"Chuyên dụng", imgKey:"cotSong" },
+  { id:10, name:"Máy điện trị liệu TENS", desc:"Kích thích thần kinh cơ, giảm đau mãn tính, 16 chế độ trị liệu.", price:320000, oldPrice:380000, badge:"Mới", imgKey:"tens" },
+  { id:11, name:"Máy đo huyết áp bắp tay", desc:"Đo huyết áp và nhịp tim tự động, công nghệ cảnh báo đột quỵ.", price:1200000, oldPrice:1500000, badge:"", imgKey:"huyetAp" }
+];
+
+let cart = [];
+
+function fmt(n) { return n.toLocaleString('vi-VN') + 'đ'; }
+
+function renderProducts(list) {
+  const grid = document.getElementById('productsGrid');
+  if (list.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#666">Không tìm thấy sản phẩm phù hợp.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+        ${svgImg[p.imgKey] || ''}
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-price">
+          ${fmt(p.price)}
+          ${p.oldPrice ? `<small>${fmt(p.oldPrice)}</small>` : ''}
+        </div>
+        <button class="add-btn" id="btn-${p.id}" onclick="addToCart(${p.id})">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Thêm vào giỏ
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const ex = cart.find(x => x.id === id);
+  if (ex) ex.qty++; else cart.push({...p, qty:1});
+  updateCartUI();
+  showToast('✓ Đã thêm "' + p.name + '" vào giỏ');
+  
+  const btn = document.getElementById('btn-' + id);
+  if (btn) {
+    btn.classList.add('added');
+    btn.innerHTML = '✓ Đã thêm';
+    setTimeout(() => {
+      btn.classList.remove('added');
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Thêm vào giỏ';
+    }, 1500);
+  }
+}
+
+function changeQty(id, d) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  item.qty += d;
+  if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+  updateCartUI();
+}
+
+function removeItem(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const countEl = document.getElementById('cartCount');
+  const itemsEl = document.getElementById('cartItems');
+  const footerEl = document.getElementById('cartFooter');
+  
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+  countEl.textContent = totalQty;
+  
+  if (cart.length === 0) {
+    itemsEl.innerHTML = `<div class="cart-empty">
+      <div style="font-size:40px">🛒</div>
+      <p>Giỏ hàng của bạn còn trống</p>
+    </div>`;
+    footerEl.style.display = 'none';
+    return;
+  }
+  
+  let total = 0;
+  itemsEl.innerHTML = cart.map(item => {
+    total += item.price * item.qty;
+    return `
+    <div class="cart-item">
+      <div class="cart-item-icon">${svgImg[item.imgKey] || ''}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${fmt(item.price)}</div>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <button class="remove-item" onclick="removeItem(${item.id})">✕</button>
+    </div>`;
+  }).join('');
+  
+  document.getElementById('cartTotal').textContent = fmt(total);
+  footerEl.style.display = 'block';
+}
+
+function openCart() {
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartSidebar').classList.add('open');
+}
+
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartSidebar').classList.remove('open');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Hàm gửi dữ liệu đi ngầm sang Google Form của bạn
+function checkout() {
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const address = document.getElementById('custAddress').value.trim();
+  const submitBtn = document.getElementById('submitOrderBtn');
+
+  if (!name || !phone || !address) {
+    alert('Vui lòng điền đầy đủ thông tin giao hàng!');
+    return;
+  }
+
+  // Khóa nút lại để tránh bấm liên tục nhiều lần
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Đang xử lý đơn hàng...';
+
+  // Chuỗi chi tiết thông tin các sản phẩm trong giỏ hàng
+  let orderDetails = cart.map(item => `${item.name} (SL: ${item.qty})`).join(', ');
+  let totalAmount = document.getElementById('cartTotal').textContent;
+  orderDetails += ` | Tổng thanh toán: ${totalAmount}`;
+
+  // Cấu hình Link Google Form (Phần formResponse) của bạn
+  // Thay thế các ID entry.XXXXX bằng ID thực tế trên Google Form của bạn để nhận dữ liệu chính xác
+  const formActionUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfpE_IqH6mYjZ6K0Z7mY4pBwP_uG8b6kUeXvI_oZpW-MWAqCw/formResponse"; 
+  
+  const formData = new FormData();
+  formData.append("entry.1000001", name);        // ID ô nhập "Họ tên"
+  formData.append("entry.1000002", phone);       // ID ô nhập "Số điện thoại"
+  formData.append("entry.1000003", address);     // ID ô nhập "Địa chỉ nhận hàng"
+  formData.append("entry.1000004", orderDetails);  // ID ô nhập "Chi tiết đơn hàng"
+
+  // Sử dụng phương thức gửi phi đối xứng (fetch) đẩy ngầm lên Google Form
+  fetch(formActionUrl, {
+    method: "POST",
+    mode: "no-cors",
+    body: formData
+  })
+  .then(() => {
+    // Sau khi gửi thành công, làm sạch giỏ hàng và form thông tin
+    cart = [];
+    updateCartUI();
+    document.getElementById('custName').value = '';
+    document.getElementById('custPhone').value = '';
+    document.getElementById('custAddress').value = '';
+    
+    closeCart();
+    document.getElementById('checkoutModal').classList.add('open');
+  })
+  .catch((error) => {
+    console.error("Lỗi gửi đơn:", error);
+    alert("Đã xảy ra lỗi khi gửi đơn hàng. Vui lòng thử lại sau!");
+  })
+  .finally(() => {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Đặt hàng ngay';
+  });
+}
+
+function closeModal() {
+  document.getElementById('checkoutModal').classList.remove('open');
+}
+
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  renderProducts(q ? products.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)) : products);
+});
+
+// Khởi chạy ban đầu
+renderProducts(products);
+updateCartUI();
+</script>
+
+</body>
+</html>
